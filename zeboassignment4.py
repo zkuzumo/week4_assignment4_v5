@@ -63,13 +63,6 @@ def requires_mentoring(service_weeks, total_tables, avg_efficiency):
     if service_weeks >= 4 and avg_efficiency < 40:
         return 'Yes'
     return 'No'
-
-
-# Define a function generate_service_summary(server, meal_type, tables, service_level, shift_years, standard_tables, served_tables, service_weeks) that:
-# Calls all necessary functions to calculate metrics
-# Prints a formatted summary (no return value)
-# Include all calculated values and recommendations
-# Testing Inputs: Test your system with these service records:
 def generate_service_summary(server, meal_type, tables, service_level, shift_years, standard_tables, served_tables, service_weeks):
     sales_amount=calculate_sales_amount(meal_type, tables, service_level)
     efficiency_percent=calculate_efficiency_score(shift_years, standard_tables, served_tables)  
@@ -93,3 +86,4 @@ def generate_service_summary(server, meal_type, tables, service_level, shift_yea
     print(f'Mentoring Required: {needs_mentoring}')
 
 generate_service_summary('Quinn', 'dinner', 45 , 'high', 3, 800, 1150, 3)
+
